@@ -1,0 +1,13 @@
+{
+  "experiment_key": "EXP3-composition",
+  "description": "Experiment 3: effect of composition instructions (art direction) on quality score and event-rule score.",
+  "brand": "Evergreen Express (Sample)",
+  "events": ["picked_up", "arrived_at_facility", "delivered"],
+  "seeds": [3001, 3002],
+  "settings": {"guidance_scale": 7.5, "inference_steps": 30, "width": 512, "height": 512},
+  "variants": [
+    {"name": "no_direction", "art_direction": ""},
+    {"name": "wide_scene", "art_direction": "wide establishing view, small subject, lots of sky"},
+    {"name": "close_up", "art_direction": "close-up of the parcel, simple plain background"}
+  ]
+}

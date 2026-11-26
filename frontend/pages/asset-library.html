@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asset Library — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/asset-library.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Asset Library</h2>
+                    <p>Every generated candidate with its prompt, generation metadata, evaluation and version history.</p>
+                </div>
+                <div class="row">
+                    <div class="view-switch" role="group" aria-label="Gallery view">
+                        <button class="chip" data-view="grid" aria-pressed="true">Grid</button>
+                        <button class="chip" data-view="stages" aria-pressed="false">By stage</button>
+                    </div>
+                    <span class="badge badge--neutral" id="asset-total">—</span>
+                </div>
+            </div>
+
+            <form class="filter-bar card" id="filters" role="search" aria-label="Filter assets">
+                <div class="field"><label for="f-q">Search prompts</label><input class="input" id="f-q" name="q" type="search" placeholder="e.g. doorstep"></div>
+                <div class="field"><label for="f-brand">Brand</label><select class="select" id="f-brand" name="brand_id"><option value="">All brands</option></select></div>
+                <div class="field"><label for="f-event">Event</label><select class="select" id="f-event" name="event_code"><option value="">All events</option></select></div>
+                <div class="field"><label for="f-status">Status</label>
+                    <select class="select" id="f-status" name="status"><option value="">All</option><option value="pending_review">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+                <div class="field"><label for="f-sort">Sort</label>
+                    <select class="select" id="f-sort" name="sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="score">Highest TVS</option></select></div>
+                <label class="toggle"><input type="checkbox" id="f-saved" name="saved" value="true"><span class="toggle__track"></span><span>Saved only</span></label>
+            </form>
+
+            <div class="asset-grid mt-5" id="asset-grid" aria-live="polite"></div>
+            <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/asset-library.js"></script>
+</body>
+</html>

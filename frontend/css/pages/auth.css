@@ -1,0 +1,56 @@
+/* Login and registration — cream page, pale-sage brand panel, white form card */
+.auth-body { background: var(--bg); }
+.auth-layout { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-aside {
+    background: var(--bg-secondary); color: var(--text);
+    padding: var(--space-7) clamp(1.5rem, 5vw, 4rem);
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-4);
+    position: relative; overflow: hidden;
+    border-right: 1px solid var(--border);
+}
+.auth-aside::after {
+    content: ""; position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px;
+    border-radius: 50%; border: 40px solid var(--lavender); opacity: 0.8;
+}
+.auth-aside::before {
+    content: ""; position: absolute; right: 90px; bottom: 150px; width: 70px; height: 70px;
+    border-radius: 50%; background: var(--sage); opacity: 0.6;
+}
+.auth-aside__brand { position: absolute; top: var(--space-6); left: clamp(1.5rem, 5vw, 4rem); display: flex; align-items: center; gap: var(--space-2); color: var(--text); text-decoration: none; font-family: var(--font-heading); font-weight: 800; }
+.auth-aside h2 { color: var(--text); font-size: var(--text-3xl); max-width: 18ch; position: relative; z-index: 1; }
+.auth-aside p { color: var(--text-secondary); max-width: 44ch; position: relative; z-index: 1; }
+.auth-panel {
+    align-self: center; justify-self: center;
+    width: min(440px, calc(100% - 2rem));
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-6); box-shadow: var(--shadow-md); margin: var(--space-6) 0;
+    position: relative;
+}
+.auth-panel h1 { margin-bottom: var(--space-1); }
+.auth-panel .field--float .input:focus { background: var(--surface); }
+.auth-success { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2); padding-top: var(--space-4); color: var(--success-text); font-weight: 600; }
+.auth-success.hidden { display: none; }
+
+@media (max-width: 860px) {
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-aside { display: none; }
+}
+
+/* password strength guide */
+.strength { margin-top: var(--space-2); }
+.strength__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.strength__bar span { height: 5px; border-radius: 3px; background: var(--border); transition: background var(--transition); }
+.strength[data-level="weak"] .strength__bar span.is-on { background: var(--error); }
+.strength[data-level="okay"] .strength__bar span.is-on { background: var(--warning); }
+.strength[data-level="good"] .strength__bar span.is-on { background: var(--sage); }
+.strength[data-level="strong"] .strength__bar span.is-on { background: var(--sage-dark); }
+.strength__rules { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--text-secondary); }
+.strength__rules li::before { content: "○ "; }
+.strength__rules li.is-met { color: var(--text); }
+.strength__rules li.is-met::before { content: "● "; color: var(--sage-dark); }
+
+/* Space between the form and the lines below it ("No workspace yet?", demo note).
+   The form's own gap only applies inside the form, so these need their own margin. */
+.auth-panel > form + p { margin-top: var(--space-5); }
+.auth-panel > form ~ p + p { margin-top: var(--space-3); }
+.journey-link { font-weight: 600; }

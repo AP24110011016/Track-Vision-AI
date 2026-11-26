@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brand Studio — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/brand-studio.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Brand Studio</h2>
+                    <p>Build each brand's editable Brand DNA: colours (extracted with OpenCV, then reviewed by you), tone, illustration style and references.</p>
+                </div>
+                <button class="btn btn--primary" id="new-brand-btn" data-requires="manage_brands">New brand</button>
+            </div>
+
+            <div class="studio-layout">
+                <aside class="card brand-list-card" aria-label="Brands">
+                    <label class="visually-hidden" for="brand-search">Search brands</label>
+                    <input class="input" id="brand-search" type="search" placeholder="Search brands…">
+                    <ul class="brand-list" id="brand-list" role="list"></ul>
+                </aside>
+
+                <section id="brand-editor" class="stack" aria-live="polite">
+                    <div class="card" id="editor-empty"></div>
+
+                    <div id="editor" class="stack hidden">
+                        <article class="card">
+                            <div class="card__header"><h3 id="editor-title">Brand details</h3><span id="sample-badge"></span></div>
+                            <form id="details-form" class="form-grid" novalidate>
+                                <div class="field"><label for="f-name">Brand name<span class="required-mark" aria-hidden="true">*</span></label><input class="input" id="f-name" name="name" required maxlength="120"><span class="field-error"></span></div>
+                                <div class="field"><label for="f-tone">Brand tone</label><input class="input" id="f-tone" name="tone" maxlength="255" placeholder="e.g. calm, dependable, friendly"><span class="field-error"></span></div>
+                                <div class="field span-2"><label for="f-style">Illustration style<span class="required-mark" aria-hidden="true">*</span></label><input class="input" id="f-style" name="illustration_style" maxlength="255" placeholder="e.g. flat vector illustration, rounded shapes"><span class="hint">Needed to build prompts. Keep it short: Stable Diffusion v1.x reads only about 77 tokens.</span><span class="field-error"></span></div>
+                                <div class="field span-2"><label for="f-desc">Brand description</label><textarea class="textarea" id="f-desc" name="description" maxlength="2000"></textarea><span class="field-error"></span></div>
+                                <div class="field span-2"><label for="f-comp">Default composition notes</label><input class="input" id="f-comp" name="composition_notes" maxlength="500" placeholder="e.g. subject on the left third, gentle hills"><span class="field-error"></span></div>
+                                <div class="row span-2 row--between">
+                                    <button type="button" class="btn btn--ghost" id="delete-brand-btn" data-requires="manage_brands">Delete brand</button>
+                                    <button type="submit" class="btn btn--primary" data-requires="manage_brands">Save details</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <div class="grid grid-2">
+                            <article class="card">
+                                <div class="card__header"><h3>Logo &amp; Brand DNA Scanner</h3></div>
+                                <div class="scanner" id="scanner">
+                                    <img id="logo-preview" alt="Brand logo" class="hidden">
+                                    <div class="scanner-beam" aria-hidden="true"></div>
+                                    <div id="logo-empty" class="scanner__empty">No logo uploaded</div>
+                                </div>
+                                <div class="dropzone mt-4" id="logo-drop" tabindex="0" role="button" aria-label="Upload logo: drop an image or press Enter to choose a file" data-requires="manage_brands">
+                                    <span data-icon="upload"></span>
+                                    <p><strong>Drop a logo here</strong> or press to choose (PNG, JPG, WEBP, max 8 MB)</p>
+                                    <input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp" hidden>
+                                    <div class="progress hidden" id="logo-progress"><div class="progress__bar"></div></div>
+                                </div>
+                                <div class="row mt-4">
+                                    <label class="label" for="k-select">Colours to extract</label>
+                                    <select class="select" id="k-select" style="width:auto"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select>
+                                    <button class="btn btn--ai" id="extract-btn" data-requires="manage_brands">Extract colours</button>
+                                </div>
+                                <p class="text-xs text-muted mt-4">k-means clustering in Lab colour space finds frequent colours. It does not understand which colour represents the brand — review and edit the suggestion below.</p>
+                            </article>
+
+                            <article class="card">
+                                <div class="card__header"><h3>Brand DNA palette</h3><span class="badge badge--neutral" id="palette-source">manual</span></div>
+                                <div id="extracted-wrap" class="hidden">
+                                    <p class="label">Extracted colours <span class="text-xs text-muted">(select one, then assign a role)</span></p>
+                                    <div class="swatch-row" id="extracted-swatches"></div>
+                                    <div class="row mt-4" id="assign-row">
+                                        <span class="text-sm">Assign selected as:</span>
+                                        <button class="chip" data-assign="primary">Primary</button>
+                                        <button class="chip" data-assign="secondary">Secondary</button>
+                                        <button class="chip" data-assign="accent">Accent</button>
+                                    </div>
+                                    <div class="chart-box-sm mt-4"><canvas id="hue-chart" role="img" aria-label="Hue histogram of the analysed image"></canvas></div>
+                                </div>
+                                <form id="dna-form" class="stack mt-4" novalidate>
+                                    <div class="colour-role field"><label for="c-primary">Primary<span class="required-mark" aria-hidden="true">*</span></label><div class="row"><input type="color" id="c-primary-picker" aria-label="Primary colour picker"><input class="input mono" id="c-primary" name="primary" placeholder="#657E6C" maxlength="7"></div><span class="field-error"></span></div>
+                                    <div class="colour-role field"><label for="c-secondary">Secondary</label><div class="row"><input type="color" id="c-secondary-picker" aria-label="Secondary colour picker"><input class="input mono" id="c-secondary" name="secondary" placeholder="#FAF7EF" maxlength="7"></div><span class="field-error"></span></div>
+                                    <div class="colour-role field"><label for="c-accent">Accent</label><div class="row"><input type="color" id="c-accent-picker" aria-label="Accent colour picker"><input class="input mono" id="c-accent" name="accent" placeholder="#E5DDF0" maxlength="7"></div><span class="field-error"></span></div>
+                                    <button class="btn btn--primary" type="submit" data-requires="manage_brands">Save Brand DNA</button>
+                                </form>
+                            </article>
+                        </div>
+
+                        <article class="card galaxy-card">
+                            <div class="card__header">
+                                <div><h3>Brand DNA Galaxy</h3><p class="text-sm text-muted" style="margin:0">Inner orbit: colours measured by OpenCV (size = share of the image). Outer orbit: your Brand DNA roles.</p></div>
+                                <button class="btn btn--ghost btn--sm" id="galaxy-pause" aria-pressed="false">Pause orbit</button>
+                            </div>
+                            <div class="galaxy">
+                                <svg id="galaxy-svg" viewBox="-210 -222 420 440" role="group" aria-label="Brand DNA galaxy"></svg>
+                                <div class="galaxy__legend">
+                                    <p class="label">How to read it</p>
+                                    <ul class="galaxy__keys">
+                                        <li><span class="galaxy-key galaxy-key--extracted"></span><strong>Extracted</strong> — measured from the logo or a reference image with k-means.</li>
+                                        <li><span class="galaxy-key galaxy-key--manual"></span><strong>Manual</strong> — chosen by a person; not found in the analysed image.</li>
+                                    </ul>
+                                    <dl class="kv" id="galaxy-facts"></dl>
+                                    <p class="text-xs text-muted">Colour extraction finds frequent colours only. Tone and illustration style are always entered by people.</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card__header"><h3>Live brand preview</h3><span class="text-xs text-muted">Updates as you edit colours</span></div>
+                            <div class="grid grid-2">
+                                <div class="live-preview" id="live-preview">
+                                    <div class="live-preview__bar"><span id="lp-name">Brand</span><span class="mono">TV•••••</span></div>
+                                    <div class="live-preview__body">
+                                        <div class="live-preview__art"></div>
+                                        <div><strong>In transit</strong><p class="text-sm">Your parcel is on its way.</p><div class="live-preview__track"><i></i><i></i><i></i><i></i></div></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="label">Prompt preview (In transit)</p>
+                                    <p class="prompt-preview mono text-sm" id="prompt-preview">Save the Brand DNA to see the prompt the backend builds.</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card__header"><h3>Reference illustrations</h3><span class="text-xs text-muted" id="ref-count"></span></div>
+                            <form id="ref-form" class="form-grid" data-requires="manage_brands">
+                                <div class="field"><label for="ref-source">Source</label><input class="input" id="ref-source" name="source" placeholder="e.g. Brand team, 2026 style guide"></div>
+                                <div class="field"><label for="ref-licence">Licence / permission</label><input class="input" id="ref-licence" name="licence" placeholder="e.g. Owned by company"></div>
+                                <div class="dropzone span-2" id="ref-drop" tabindex="0" role="button" aria-label="Upload reference images">
+                                    <span data-icon="upload"></span><p><strong>Drop reference images</strong> or press to choose (up to 12 per brand)</p>
+                                    <input type="file" id="ref-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                                    <div class="progress hidden" id="ref-progress"><div class="progress__bar"></div></div>
+                                </div>
+                            </form>
+                            <div class="ref-grid mt-4" id="ref-grid"></div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card__header"><h3>Brand guidelines</h3></div>
+                            <form id="guide-form" class="row" data-requires="manage_brands">
+                                <label class="visually-hidden" for="guide-input">Guideline file</label>
+                                <input type="file" id="guide-input" name="file" accept=".pdf,.txt,.md" class="input" style="max-width:320px">
+                                <label class="visually-hidden" for="guide-notes">Notes</label>
+                                <input class="input" id="guide-notes" name="notes" placeholder="Notes (optional)" style="max-width:320px">
+                                <button class="btn btn--secondary" type="submit">Upload guideline</button>
+                            </form>
+                            <ul class="guide-list mt-4" id="guide-list"></ul>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/chart.umd.min.js"></script>
+<script type="module" src="/js/pages/brand-studio.js"></script>
+</body>
+</html>

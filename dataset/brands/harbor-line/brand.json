@@ -1,0 +1,49 @@
+{
+  "name": "Harbor Line Logistics (Sample)",
+  "description": "Fictional international freight forwarder with a precise, maritime identity.",
+  "tone": "precise, trustworthy, professional",
+  "illustration_style": "clean geometric flat illustration, thin outlines, minimal detail",
+  "composition_notes": "wide horizon line, lots of sky",
+  "colours": {
+    "primary": "#1F3A5F",
+    "secondary": "#E4ECF2",
+    "accent": "#3FA7A3"
+  },
+  "is_fictional": true,
+  "logo": {
+    "file": "logo.png",
+    "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+  },
+  "references": [
+    {
+      "file": "references/01_truck_road.png",
+      "scene": "truck_road",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/02_parcel_stack.png",
+      "scene": "parcel_stack",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/03_house_doorstep.png",
+      "scene": "house_doorstep",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/04_warehouse.png",
+      "scene": "warehouse",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/05_van_city.png",
+      "scene": "van_city",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    }
+  ]
+}

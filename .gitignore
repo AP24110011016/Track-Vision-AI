@@ -1,0 +1,27 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# runtime files (keep the folder READMEs)
+storage/uploads/*
+storage/generated/*
+storage/approved/*
+!storage/**/README.md
+experiments/results/*
+!experiments/results/README.md
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+.idea/
+scripts/ui_checks/shots/

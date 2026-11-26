@@ -1,0 +1,38 @@
+/* Keyframes and animation utility classes. GSAP handles most motion;
+   these are CSS fallbacks and small loops. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ripple { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes belt { to { background-position: 40px 0; } }
+@keyframes scan { 0% { top: -10%; } 100% { top: 105%; } }
+@keyframes stamp-in { 0% { transform: scale(2.2) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.94) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+@keyframes draw-check { to { stroke-dashoffset: 0; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.animate-fade-up { animation: fade-up 0.5s ease both; }
+.is-floating { animation: float 5s ease-in-out infinite; }
+.pulse { animation: pulse-soft 1.6s ease-in-out infinite; }
+.shake { animation: shake 0.3s ease 2; }
+
+/* Elements marked data-reveal start visible; JS hides them just before animating
+   (so content is never lost if JavaScript or GSAP fails to load). */
+
+.check-draw path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw-check 0.6s ease forwards 0.15s; }
+
+.ripple-dot { position: relative; }
+.ripple-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: ripple 1.8s ease-out infinite; }
+
+.page-transition { animation: fade-up 0.35s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .is-floating, .pulse, .ripple-dot::after { animation: none !important; }
+}

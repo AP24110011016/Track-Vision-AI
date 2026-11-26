@@ -1,0 +1,113 @@
+/* Generation Studio — creative AI workspace.
+   Cream base, sage for primary controls, lavender for generation/selected panels,
+   large image previews. */
+.studio-ai { background: var(--bg); }
+.gen-page { max-width: none; }
+.gen-muted { color: var(--text-secondary); }
+
+/* subtle workspace header strip */
+.gen-header {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+    margin-bottom: var(--space-5);
+}
+.gen-header h2 { margin: 0; }
+.gen-header__tag { background: var(--lavender); color: var(--text); font-size: var(--text-xs); font-weight: 700; padding: 5px 10px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.gen-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr) 260px; gap: var(--space-5); align-items: start; }
+.gen-panel, .gen-side, .job-card, .compare, .manual-import {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+}
+/* The settings panel scrolls with the page. It used to be a sticky box with its own scrollbar, which on
+   short screens hid the Generate button inside the card. The button now sticks to the bottom of the
+   window while the form is on screen, so it is always one click away. */
+.gen-panel { display: flex; flex-direction: column; gap: var(--space-4); }
+.gen-panel .generate-btn { position: sticky; bottom: var(--space-3); z-index: 2; box-shadow: 0 6px 18px color-mix(in srgb, var(--text) 18%, transparent); }
+.gen-panel h2 { font-size: var(--text-lg); margin: 0; }
+.gen-page .textarea.mono { background: var(--bg); }
+.generate-btn { background: var(--sage-dark); color: var(--surface); }
+.generate-btn:hover:not(:disabled) { background: var(--sage-hover); color: var(--surface); }
+.generate-btn.is-busy { background: var(--sage-hover); }
+
+.gen-stage { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+/* the active generation panel is the lavender "AI" surface */
+.job-card { display: flex; flex-direction: column; gap: var(--space-3); background: var(--lavender-tint); border-color: var(--lavender); }
+.job-card__empty { text-align: center; padding: var(--space-5) 0; }
+.job-status { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.job-steps { display: flex; gap: var(--space-2); list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+.job-steps li { font-size: var(--text-xs); font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+.job-steps li.is-done { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--surface); }
+.job-steps li.is-active { background: var(--sage); border-color: var(--sage-dark); color: var(--text); }
+.job-steps li.is-failed { background: var(--error-tint); border-color: var(--error); color: var(--error-text); }
+.job-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); word-break: break-word; }
+
+/* large, prominent previews */
+.candidate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
+.candidate {
+    background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.candidate:hover { box-shadow: var(--shadow-md); }
+.candidate.is-selected { border-color: var(--sage-dark); background: var(--lavender-tint); }
+.candidate__media { position: relative; aspect-ratio: 1; background: var(--bg-secondary); }
+.candidate__media canvas, .candidate__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.candidate__rank { position: absolute; bottom: 8px; left: 8px; background: var(--sage-dark); color: var(--surface); font-weight: 700; font-size: var(--text-xs); padding: 4px 8px; border-radius: var(--radius-pill); }
+.candidate__flags { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; }
+.candidate__body { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.candidate__score { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--text-sm); color: var(--text-secondary); }
+.candidate__score strong { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--text); }
+.candidate__actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.candidate__actions .btn[aria-pressed="true"] { background: var(--lavender); }
+.reveal-caption { font-size: 10px; color: var(--text-secondary); padding: var(--space-2) var(--space-4) 0; margin: 0; }
+
+.compare { background: var(--lavender-tint); border-color: var(--lavender); }
+.compare__frame { position: relative; aspect-ratio: 1; max-width: 600px; margin: var(--space-3) auto; overflow: hidden; border-radius: var(--radius-md); background: var(--bg-secondary); }
+.compare__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare__top { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+.compare__handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--surface); box-shadow: 0 0 0 1px var(--sage-dark); }
+.compare input[type="range"] { max-width: 600px; display: block; margin: 0 auto; }
+
+.gen-side { display: flex; flex-direction: column; gap: var(--space-5); }
+.gen-side h3 { font-size: var(--text-md); margin: 0 0 var(--space-3); }
+.ref-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ref-strip img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); width: 100%; border: 1px solid var(--border); }
+.palette-strip { display: flex; gap: 6px; margin-top: var(--space-3); }
+.palette-strip span { flex: 1; height: 26px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
+.history-item { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); color: var(--text); cursor: pointer; font: inherit; font-size: var(--text-xs); display: flex; justify-content: space-between; gap: var(--space-2); align-items: center; }
+.history-item:hover { border-color: var(--sage); background: var(--bg-secondary); }
+.history-item[aria-current="true"] { border-color: var(--sage-dark); background: var(--lavender-tint); }
+.manual-import { background: var(--lavender-tint); border-color: var(--lavender); }
+
+.zoom-img { width: 100%; height: auto; border-radius: var(--radius-md); }
+
+@media (max-width: 1280px) {
+    .gen-layout { grid-template-columns: 300px minmax(0, 1fr); }
+    .gen-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+    .gen-layout { grid-template-columns: 1fr; }
+    .gen-panel { position: static; max-height: none; }
+    .gen-side { grid-template-columns: 1fr; }
+    .candidate-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* spotlight canvas: the selected candidate, large, with its colour evaluation */
+.spotlight { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-sm); }
+.spotlight__media { position: relative; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-secondary); aspect-ratio: 1; }
+.spotlight__media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.spotlight__inspect { position: absolute; right: var(--space-3); bottom: var(--space-3); }
+.spotlight__info { display: flex; flex-direction: column; gap: var(--space-3); }
+.spotlight__info h3 { font-size: var(--text-2xl); margin: 0; }
+.spotlight__info h3 small { font-size: var(--text-sm); color: var(--text-secondary); font-weight: 500; }
+.colour-eval { display: flex; flex-direction: column; gap: var(--space-2); }
+.colour-eval__row { display: grid; grid-template-columns: 24px 14px 24px 70px 1fr; align-items: center; gap: var(--space-2); }
+.colour-eval__row i { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); }
+.colour-eval__bar { height: 8px; border-radius: 4px; background: var(--bg-secondary); overflow: hidden; }
+.colour-eval__bar b { display: block; height: 100%; background: var(--sage-dark); border-radius: inherit; }
+.colour-eval__palette { display: flex; height: 16px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+.candidate.is-spotlit { border-color: var(--sage-dark); }
+@media (max-width: 1100px) { .spotlight { grid-template-columns: 1fr; } }
+.job-steps { align-items: center; }
+.job-steps li.job-steps__arrow { background: none; border: 0; padding: 0; color: var(--text-secondary); }
+.job-steps li.is-skipped { text-decoration: line-through; opacity: .6; }

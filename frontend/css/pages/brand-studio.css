@@ -1,0 +1,99 @@
+/* Brand Studio */
+.studio-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.brand-list-card { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); padding: var(--space-4); }
+.brand-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow: auto; }
+.brand-item {
+    width: 100%; display: flex; align-items: center; gap: var(--space-3);
+    background: none; border: 1px solid transparent; border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3); cursor: pointer; text-align: left; font: inherit; color: var(--text);
+}
+.brand-item:hover { background: var(--bg); }
+.brand-item[aria-current="true"] { background: var(--bg-secondary); border-color: var(--sage-dark); }
+.brand-item__dots { display: flex; }
+.brand-item__dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface); margin-left: -4px; }
+.brand-item__dots i:first-child { margin-left: 0; }
+.brand-item small { display: block; color: var(--text-secondary); font-size: var(--text-xs); }
+
+.scanner {
+    position: relative; height: 220px; border-radius: var(--radius-md); overflow: hidden;
+    background: repeating-conic-gradient(var(--bg-secondary) 0 25%, var(--surface) 0 50%) 0 0 / 18px 18px;
+    display: grid; place-items: center;
+}
+.scanner img { max-height: 190px; max-width: 80%; object-fit: contain; }
+.scanner__empty { color: var(--text-secondary); font-size: var(--text-sm); }
+.scanner-beam {
+    position: absolute; left: 0; right: 0; height: 18%; top: -20%;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--lavender) 85%, transparent) 60%, transparent 100%);
+    border-bottom: 2px solid var(--sage-dark); pointer-events: none; opacity: 0;
+}
+.scanner.is-scanning .scanner-beam { opacity: 1; }
+.scanner.is-scanning::after {
+    content: "Scanning colours…"; position: absolute; bottom: 8px; left: 8px;
+    font-size: var(--text-xs); background: var(--lavender); color: var(--text); padding: 3px 8px; border-radius: var(--radius-pill);
+}
+@media (prefers-reduced-motion: reduce) { .scanner.is-scanning .scanner-beam { top: 40%; } }
+
+.chart-box-sm { position: relative; height: 140px; }
+.colour-role .row { flex-wrap: nowrap; }
+.colour-role input[type="color"] { width: 44px; height: 40px; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; flex-shrink: 0; }
+
+.live-preview { --lp-primary: var(--sage-dark); --lp-secondary: var(--bg); --lp-accent: var(--lavender); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); transition: all var(--transition); }
+.live-preview__bar { display: flex; justify-content: space-between; padding: var(--space-3) var(--space-4); background: var(--lp-primary); color: var(--lp-secondary); font-weight: 700; font-family: var(--font-heading); transition: background var(--transition); }
+.live-preview__body { display: grid; grid-template-columns: 110px 1fr; gap: var(--space-4); padding: var(--space-4); background: var(--lp-secondary); align-items: center; transition: background var(--transition); }
+.live-preview__art { aspect-ratio: 1; border-radius: var(--radius-md); background: linear-gradient(160deg, var(--lp-secondary) 0 55%, var(--lp-primary) 55%); position: relative; border: 1px solid var(--border); }
+.live-preview__art::after { content: ""; position: absolute; left: 30%; bottom: 30%; width: 40%; height: 30%; background: var(--lp-accent); border-radius: 4px; }
+.live-preview__track { display: flex; gap: 6px; margin-top: var(--space-2); }
+.live-preview__track i { flex: 1; height: 6px; border-radius: 3px; background: var(--lp-accent); opacity: 0.35; }
+.live-preview__track i:nth-child(-n+2) { opacity: 1; background: var(--lp-primary); }
+.prompt-preview { background: var(--lavender-tint); border: 1px solid var(--lavender); border-radius: var(--radius-md); padding: var(--space-3); line-height: 1.6; }
+
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+.ref-card { margin: 0; position: relative; border-radius: var(--radius-md); overflow: hidden; border: 2px solid transparent; transition: border-color var(--transition), transform var(--transition); }
+.ref-card:hover { transform: translateY(-2px); }
+.ref-card { border-color: var(--border) !important; }
+.ref-card[aria-selected="true"] { border-color: var(--sage-dark) !important; background: var(--bg-secondary); }
+.ref-card img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.ref-card__actions { display: flex; gap: 4px; padding: 6px; background: var(--surface); justify-content: space-between; }
+.guide-list { list-style: none; padding: 0; margin: 0; }
+.guide-list li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+
+@media (max-width: 1000px) {
+    .studio-layout { grid-template-columns: 1fr; }
+    .brand-list-card { position: static; }
+    .brand-list { max-height: 220px; }
+}
+
+/* Brand DNA Galaxy */
+/* Layout follows the CARD's width (container query), not the window's: the card often sits in a
+   ~570px column, where a side-by-side legend was squeezed to ~150px and broke words mid-word. */
+.galaxy-card { container-type: inline-size; }
+.galaxy { display: grid; grid-template-columns: 1fr; gap: var(--space-5); align-items: center; }
+.galaxy svg { max-width: 380px; justify-self: center; }
+.galaxy__legend { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+.galaxy .kv { grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); }
+.galaxy .kv dd { word-break: normal; overflow-wrap: anywhere; }
+
+@container (min-width: 860px) { .galaxy { grid-template-columns: minmax(300px, 400px) 1fr; } .galaxy__legend { grid-template-columns: 1fr; } }
+.galaxy svg { width: 100%; height: auto; overflow: visible; }
+.galaxy__orbit { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.galaxy__orbit--outer { stroke: var(--sage); stroke-dasharray: none; opacity: .6; }
+.galaxy__core { fill: var(--surface); stroke: var(--sage-dark); stroke-width: 2; }
+.galaxy__initials { font: 800 24px var(--font-heading); text-anchor: middle; fill: var(--text); }
+.galaxy__hint { font: 500 11px var(--font-body); text-anchor: middle; fill: var(--text-secondary); }
+.galaxy__planet { cursor: pointer; }
+.galaxy__planet circle { stroke: var(--surface); stroke-width: 3; transition: stroke var(--transition); }
+.galaxy__planet:hover circle, .galaxy__planet:focus-visible circle { stroke: var(--text-secondary); }
+.galaxy__planet:focus-visible { outline: none; }
+.galaxy__planet.is-selected circle { stroke: var(--sage-dark); stroke-width: 4; }
+.galaxy__role circle { stroke-width: 3; }
+.galaxy__role--extracted circle { stroke: var(--sage-dark); }
+.galaxy__role--manual circle { stroke: var(--text); stroke-dasharray: 4 3; }
+.galaxy__role--unset circle { stroke: var(--input-border); stroke-dasharray: 2 4; }
+.galaxy__role-label { font: 700 10px var(--font-body); letter-spacing: .08em; text-anchor: middle; fill: var(--text); }
+.galaxy__role-origin { font: 500 10px var(--font-mono); text-anchor: middle; fill: var(--text-secondary); }
+.galaxy__keys { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); }
+.galaxy-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; background: var(--bg-secondary); border: 3px solid var(--sage-dark); }
+.galaxy-key--manual { border: 2px dashed var(--text); }
+
+/* The phone mock keeps its natural height instead of stretching to the tall prompt box beside it. */
+.live-preview { align-self: start; }

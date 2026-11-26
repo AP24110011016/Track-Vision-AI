@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visual Intelligence Lab — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/visual-lab.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Visual Intelligence Lab</h2>
+                    <p>Explainable OpenCV metrics. Colour similarity measures colour usage only — it does not prove semantic similarity or brand identity. Event suitability uses explicit rules plus human review.</p>
+                </div>
+                <div class="row">
+                    <label class="label" for="lab-brand">Brand</label>
+                    <select class="select" id="lab-brand" style="width:auto"></select>
+                </div>
+            </div>
+
+            <article class="card">
+                <div class="card__header"><h3>Visual Evaluation Pipeline</h3><span class="badge badge--neutral" id="pipeline-state">idle</span></div>
+                <ol class="pipeline" id="pipeline">
+                    <li data-step="load"><span>1</span>Load &amp; validate file</li>
+                    <li data-step="colour"><span>2</span>Brand colour (Lab ΔE)</li>
+                    <li data-step="histogram"><span>3</span>Histogram consistency</li>
+                    <li data-step="quality"><span>4</span>Resolution · aspect · sharpness</li>
+                    <li data-step="rules"><span>5</span>Event rules</li>
+                    <li data-step="score"><span>6</span>TrackVision Score</li>
+                </ol>
+                <svg class="pipeline-flow" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="6" x2="1000" y2="6" class="pipeline-flow__track"/><circle r="6" cy="6" cx="0" class="pipeline-flow__dot" id="flow-dot"/></svg>
+            </article>
+
+            <div class="lab-layout mt-5">
+                <aside class="card asset-picker-card">
+                    <div class="card__header"><h3>Assets</h3></div>
+                    <div class="asset-picker" id="asset-picker"></div>
+                </aside>
+
+                <section class="stack" id="lab-detail">
+                    <div class="card" id="detail-empty"></div>
+                    <div class="stack hidden" id="detail">
+                        <div class="grid grid-2">
+                            <article class="card">
+                                <div class="row" style="align-items:flex-start">
+                                    <img id="d-image" class="thumb" style="width:140px;flex-shrink:0" alt="Selected asset">
+                                    <div class="stack" style="flex:1;gap:.5rem">
+                                        <div class="row" id="d-badges"></div>
+                                        <dl class="kv" id="d-meta"></dl>
+                                        <button class="btn btn--ai btn--sm" id="reevaluate-btn" data-requires="evaluate_assets" style="align-self:flex-start">Run evaluation again</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="card score-card">
+                                <div class="score-ring" id="score-ring">
+                                    <svg viewBox="0 0 140 140" width="140" height="140"><circle class="score-ring__track" cx="70" cy="70" r="60" fill="none" stroke-width="12"/><circle class="score-ring__value" cx="70" cy="70" r="60" fill="none" stroke-width="12"/></svg>
+                                    <div class="score-ring__label"><div><strong>—</strong><span>TVS</span></div></div>
+                                </div>
+                                <div style="flex:1">
+                                    <div class="meter"><span>B · Brand colour</span><div class="progress"><div class="progress__bar" data-meter="brand_colour_score"></div></div><output data-out="brand_colour_score">—</output></div>
+                                    <div class="meter"><span>Q · Quality</span><div class="progress"><div class="progress__bar" data-meter="quality_score"></div></div><output data-out="quality_score">—</output></div>
+                                    <div class="meter"><span>E · Event</span><div class="progress"><div class="progress__bar" data-meter="event_score"></div></div><output data-out="event_score">—</output></div>
+                                    <div class="meter"><span>H · Human</span><div class="progress"><div class="progress__bar" data-meter="human_score"></div></div><output data-out="human_score">—</output></div>
+                                    <p class="text-xs text-muted" id="tvs-note">TVS = 0.35B + 0.25Q + 0.20E + 0.20H (initial hypothesis weights).</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="grid grid-2">
+                            <article class="card">
+                                <div class="card__header"><h3>Brand colour comparison</h3></div>
+                                <div id="colour-compare"></div>
+                            </article>
+                            <article class="card">
+                                <div class="card__header"><h3>Quality &amp; event rules</h3></div>
+                                <ul class="rule-list" id="rules"></ul>
+                            </article>
+                        </div>
+                        <article class="card" data-requires="review_assets">
+                            <div class="card__header"><h3>Human evaluation</h3><span class="text-xs text-muted">Reviewer ratings (1 = poor, 5 = excellent)</span></div>
+                            <form id="rating-form" class="rating-form" novalidate>
+                                <fieldset class="stars" id="brand-stars"><legend>Brand consistency</legend></fieldset>
+                                <fieldset class="stars" id="event-stars"><legend>Event suitability</legend></fieldset>
+                                <button class="btn btn--primary" type="submit">Save rating</button>
+                            </form>
+                        </article>
+                        <article class="card">
+                            <div class="card__header"><h3>Before / after comparison</h3><select class="select" id="compare-select" style="width:auto" aria-label="Asset to compare with"></select></div>
+                            <div class="ba-frame" id="ba-frame">
+                                <img id="ba-left" alt="Selected asset">
+                                <div class="ba-top" id="ba-top"><img id="ba-right" alt="Comparison asset"></div>
+                                <div class="ba-handle" id="ba-handle" aria-hidden="true"></div>
+                            </div>
+                            <label class="visually-hidden" for="ba-range">Comparison slider</label>
+                            <input type="range" id="ba-range" min="0" max="100" value="50">
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <div class="grid grid-2 mt-5">
+                <article class="card">
+                    <div class="card__header"><h3>Consistency across the ten stages</h3></div>
+                    <div class="chart-box"><canvas id="consistency-chart" role="img" aria-label="Mean scores per shipment event"></canvas></div>
+                    <p class="text-xs text-muted">Mean scores of non-rejected assets per event for the selected brand.</p>
+                </article>
+                <article class="card">
+                    <div class="card__header"><h3>Automatic ranking vs human preference</h3><span class="badge badge--info" id="rho">ρ —</span></div>
+                    <div class="chart-box"><canvas id="agreement-chart" role="img" aria-label="Scatter of automatic score versus human score"></canvas></div>
+                    <p class="text-xs text-muted" id="agreement-note"></p>
+                </article>
+            </div>
+
+            <article class="card mt-5">
+                <div class="card__header"><h3>Recorded experiments</h3></div>
+                <div id="experiments"></div>
+            </article>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/chart.umd.min.js"></script>
+<script type="module" src="/js/pages/visual-lab.js"></script>
+</body>
+</html>

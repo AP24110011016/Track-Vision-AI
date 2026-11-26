@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generation Studio — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/generation-studio.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body class="studio-ai">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page gen-page">
+            <div class="gen-header">
+                <div><h2>Generation Studio</h2><p class="gen-muted" style="margin:0">Brand DNA in, candidate illustrations out. Job status is read from the database.</p></div>
+                <span class="gen-header__tag">AI workspace</span>
+            </div>
+            <div id="mode-banner"></div>
+            <div class="gen-layout">
+                <form class="gen-panel" id="gen-form" novalidate aria-label="Generation settings">
+                    <h2>Generation settings</h2>
+                    <div class="field"><label for="g-brand">Brand</label><select class="select" id="g-brand" name="brand_id" required></select><span class="field-error"></span></div>
+                    <div class="field"><label for="g-event">Shipment event</label><select class="select" id="g-event" name="event_code" required></select><span class="field-error"></span></div>
+                    <div class="field"><label for="g-art">Art direction (visual only)</label><input class="input" id="g-art" name="art_direction" maxlength="300" placeholder="optional"><span class="field-error"></span></div>
+                    <div class="field">
+                        <div class="row row--between"><label for="g-prompt">Prompt</label><button type="button" class="btn btn--ai btn--sm" id="rebuild-prompt">Rebuild</button></div>
+                        <textarea class="textarea mono" id="g-prompt" name="prompt" rows="6"></textarea>
+                        <span class="hint" id="prompt-hint">Built from Brand DNA. Edits must stay visual (no IDs, dates or text).</span>
+                        <span class="field-error"></span>
+                    </div>
+                    <div class="range-field field"><label for="g-guidance">Guidance scale</label><input type="range" id="g-guidance" name="guidance_scale" min="1" max="15" step="0.5"><output for="g-guidance"></output><span class="field-error"></span></div>
+                    <div class="range-field field"><label for="g-steps">Inference steps</label><input type="range" id="g-steps" name="inference_steps" min="10" max="60" step="1"><output for="g-steps"></output><span class="field-error"></span></div>
+                    <div class="range-field field"><label for="g-count">Candidates</label><input type="range" id="g-count" name="num_candidates" min="1" max="4" step="1"><output for="g-count"></output><span class="field-error"></span></div>
+                    <div class="row">
+                        <div class="field" style="flex:1"><label for="g-size">Size</label>
+                            <select class="select" id="g-size"><option value="512x512">512 × 512 (1:1)</option><option value="768x768">768 × 768 (1:1)</option><option value="640x512">640 × 512 (5:4)</option><option value="768x576">768 × 576 (4:3)</option></select>
+                        </div>
+                        <div class="field" style="flex:1"><label for="g-seed">Seed</label>
+                            <div class="row" style="flex-wrap:nowrap"><input class="input mono" id="g-seed" name="seed" inputmode="numeric" placeholder="random"><button type="button" class="btn btn--ghost btn--icon" id="random-seed" aria-label="Random seed" data-tooltip="Random seed">↻</button></div>
+                            <span class="field-error"></span>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" id="g-manual"><span class="toggle__track"></span><span>Manual Colab import (no live GPU service)</span></label>
+                    <button class="btn btn--primary btn--lg btn--block generate-btn" type="submit" id="generate-btn" data-requires="create_generation">Generate candidates</button>
+                    <p class="text-xs gen-muted" id="role-note"></p>
+                </form>
+
+                <section class="gen-stage" aria-live="polite">
+                    <div class="job-card" id="job-card">
+                        <div class="job-card__empty">
+                            <p><strong>No job running.</strong></p>
+                            <p class="gen-muted text-sm">Choose a brand and event, then generate. Job status shown here comes directly from the database.</p>
+                        </div>
+                    </div>
+                    <div class="spotlight hidden" id="spotlight" aria-live="polite"></div>
+                    <div class="candidate-grid" id="candidates"></div>
+                    <div class="compare hidden" id="compare">
+                        <div class="row row--between"><h3>Compare candidates</h3><button class="btn btn--ghost btn--sm" id="close-compare">Close</button></div>
+                        <div class="compare__frame" id="compare-frame">
+                            <img id="compare-a" alt="First candidate">
+                            <div class="compare__top" id="compare-top"><img id="compare-b" alt="Second candidate"></div>
+                            <div class="compare__handle" id="compare-handle" aria-hidden="true"></div>
+                        </div>
+                        <label class="visually-hidden" for="compare-range">Comparison position</label>
+                        <input type="range" id="compare-range" min="0" max="100" value="50">
+                        <p class="text-xs gen-muted" id="compare-caption"></p>
+                    </div>
+                    <div class="manual-import hidden" id="manual-import"></div>
+                </section>
+
+                <aside class="gen-side">
+                    <section>
+                        <h3>Brand references</h3>
+                        <div class="ref-strip" id="ref-strip"><p class="gen-muted text-sm">Select a brand.</p></div>
+                        <div class="palette-strip" id="palette-strip"></div>
+                    </section>
+                    <section>
+                        <h3>Revisions of this stage</h3>
+                        <ol class="history-list" id="revisions"><li class="gen-muted text-sm">Choose a brand and stage.</li></ol>
+                    </section>
+                    <section>
+                        <div class="row row--between"><h3>All jobs</h3><button class="btn btn--ghost btn--sm" id="refresh-history" aria-label="Refresh history"><span data-icon="refresh"></span></button></div>
+                        <ol class="history-list" id="history"></ol>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/generation-studio.js"></script>
+</body>
+</html>

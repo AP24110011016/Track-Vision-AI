@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TrackVision AI — Brand-conditioned illustrations for shipment tracking</title>
+    <meta name="description" content="Academic project: brand-conditioned generative AI for semantically consistent logistics tracking experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/landing.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body class="landing">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- 0. Intro: the Living Package opens and the product appears (skipped for reduced motion / repeat visits) -->
+<div class="intro" id="intro" aria-hidden="true">
+    <svg viewBox="0 0 120 120" class="intro__package">
+        <g class="intro__lid-left"><path d="M20 44 L60 30 L60 44 L20 58 Z" fill="#E5DDF0" stroke="#343A40" stroke-width="2"/></g>
+        <g class="intro__lid-right"><path d="M100 44 L60 30 L60 44 L100 58 Z" fill="#E5DDF0" stroke="#343A40" stroke-width="2"/></g>
+        <rect x="20" y="44" width="80" height="56" rx="6" fill="#E5DDF0" stroke="#343A40" stroke-width="2"/>
+        <rect x="56" y="44" width="8" height="56" fill="#657E6C"/>
+        <circle cx="46" cy="70" r="3.5" fill="#343A40"/><circle cx="74" cy="70" r="3.5" fill="#343A40"/>
+    </svg>
+    <p class="intro__word">TrackVision <span>AI</span></p>
+</div>
+
+<header class="landing-nav" id="top">
+    <a href="/" class="landing-nav__brand" aria-label="TrackVision AI home">
+        <img src="/assets/icons/favicon.svg" alt="" width="32" height="32">
+        <span>TrackVision AI</span>
+    </a>
+    <nav aria-label="Landing page sections" class="landing-nav__links">
+        <a href="#how">Workflow</a>
+        <a href="#brand-dna">Brand DNA</a>
+        <a href="#journey">Ten stages</a>
+        <a href="#modules">Modules</a>
+        <a href="/track">Track a parcel</a>
+    </nav>
+    <div class="landing-nav__actions">
+        <a class="btn btn--ghost landing-nav__login" href="/login.html">Log in</a>
+        <a class="btn btn--primary" href="/register.html">Create workspace</a>
+    </div>
+</header>
+
+<main id="main">
+    <!-- 1. Hero: the Package Universe -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+            <p class="eyebrow">Brand-conditioned generative AI · B.Tech CSE (AI &amp; ML)</p>
+            <h1 id="hero-title" class="hero__title">
+                <span class="hero__line">Every shipment stage,</span>
+                <span class="hero__line">illustrated in <em>your</em> brand.</span>
+            </h1>
+            <p class="hero__lead">TrackVision AI turns a logistics company's logo and colours into controlled prompts for a
+                pretrained diffusion model, checks the results with computer vision, and lets a human approve them before they
+                appear on a tracking page. <strong>Status, location and ETA always come from shipment records — never from the AI.</strong></p>
+            <div class="row hero__actions">
+                <a class="btn btn--lg btn--primary" href="/register.html">Create a workspace</a>
+                <a class="btn btn--lg btn--secondary" href="#journey">See the ten stages</a>
+            </div>
+            <form class="hero__track" id="landing-track-form" role="search" aria-label="Track a parcel">
+                <label for="landing-track-id" class="visually-hidden">Tracking ID</label>
+                <input class="input mono" id="landing-track-id" placeholder="Tracking ID, e.g. TVSAMPLE0001" autocomplete="off" required pattern="[A-Za-z0-9-]{6,32}">
+                <button class="btn btn--outline" type="submit">Track</button>
+            </form>
+        </div>
+
+        <figure class="universe" aria-label="Animated logistics network: the TrackVision package travels through the ten shipment stages">
+            <svg class="universe__map" id="universe-map" viewBox="0 0 560 440">
+                <path id="universe-route" class="universe__route" d="M50 400 C60 330 130 330 140 270 C150 210 70 190 100 130 C130 70 220 60 260 100 C300 140 350 90 390 70 C440 45 510 70 505 125 C500 175 430 180 445 225"/>
+                <g id="universe-nodes"></g>
+            </svg>
+            <figcaption class="universe__card" id="universe-card" aria-live="off">
+                <div class="universe__art" id="universe-art"></div>
+                <div class="universe__meta"><span class="mono" id="universe-step">01 / 10</span><strong id="universe-label">Order Confirmed</strong></div>
+            </figcaption>
+            <p class="universe__note">Hand-built illustration family shown for the demo — real candidates come from the diffusion model and need human approval.</p>
+        </figure>
+    </section>
+
+    <!-- 2. Workflow rail -->
+    <section class="section section--white" id="how" aria-labelledby="how-title">
+        <div class="section__inner">
+            <p class="eyebrow eyebrow--dark">The workflow</p>
+            <h2 id="how-title" class="section-title">From a logo to a tracking page, in eleven honest steps</h2>
+            <div class="rail" id="rail">
+                <svg class="rail__line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path id="rail-path" d="M4 4 H996"/></svg>
+                <ol class="rail__steps">
+                    <li><span>01</span>Company registration</li>
+                    <li><span>02</span>Brand upload</li>
+                    <li><span>03</span>Brand DNA extraction <small>OpenCV k-means</small></li>
+                    <li><span>04</span>Milestone selection</li>
+                    <li class="is-ai"><span>05</span>Prompt construction</li>
+                    <li class="is-ai"><span>06</span>Diffusion inference <small>Colab GPU</small></li>
+                    <li class="is-ai"><span>07</span>Candidate illustrations</li>
+                    <li><span>08</span>Visual evaluation</li>
+                    <li><span>09</span>Human approval</li>
+                    <li><span>10</span>Asset storage</li>
+                    <li><span>11</span>Customer tracking page</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Brand DNA experience (interactive demo with fictional brands) -->
+    <section class="section" id="brand-dna" aria-labelledby="dna-title">
+        <div class="section__inner dna">
+            <div class="dna__copy">
+                <p class="eyebrow eyebrow--dark">Brand DNA</p>
+                <h2 id="dna-title" class="section-title">Colours become words a diffusion model understands</h2>
+                <p>Pick a fictional brand. Its palette spreads across the illustration and turns into the colour phrase the
+                    prompt builder writes. In the real app the colours come from your logo via OpenCV k-means — and you can edit
+                    every value.</p>
+                <div class="dna__brands" role="radiogroup" aria-label="Sample brand">
+                    <button class="dna-brand" role="radio" aria-checked="true" data-brand="evergreen"><i style="--a:#2F5D46;--b:#F2EBDD;--c:#C8893E"></i>Evergreen Express</button>
+                    <button class="dna-brand" role="radio" aria-checked="false" data-brand="harbor"><i style="--a:#1F3A5F;--b:#E4ECF2;--c:#3FA7A3"></i>Harbor Line</button>
+                    <button class="dna-brand" role="radio" aria-checked="false" data-brand="saffron"><i style="--a:#E39B2D;--b:#2E2A28;--c:#F6E7C8"></i>Saffron Swift</button>
+                </div>
+                <div class="prompt-line" aria-live="polite">
+                    <span class="prompt-chip prompt-chip--event">a delivery truck on a winding road</span>
+                    <span class="prompt-chip" id="dna-style">flat vector illustration, rounded shapes</span>
+                    <span class="prompt-chip prompt-chip--colour" id="dna-colours">colour palette of dark green, white and orange</span>
+                    <span class="prompt-chip" id="dna-mood">calm, dependable, friendly mood</span>
+                </div>
+                <p class="fine-print">All three brands are fictional sample data. Colour words were produced by the project's own <code>describe_colour()</code> function.</p>
+            </div>
+            <div class="dna__stage">
+                <div class="dna__art" id="dna-art"></div>
+                <div class="dna__swatches" id="dna-swatches"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Generation workflow -->
+    <section class="section section--white" id="generation" aria-labelledby="gen-title">
+        <div class="section__inner">
+            <p class="eyebrow eyebrow--dark">Prompt Architect → Generation Playground</p>
+            <h2 id="gen-title" class="section-title">Blocks in. Candidates out. A human decides.</h2>
+            <div class="assembly" id="assembly">
+                <div class="assembly__blocks">
+                    <span data-block>Event scene</span><span data-block>Brand style</span><span data-block>Brand colours</span>
+                    <span data-block>Background</span><span data-block>Lighting</span><span data-block>Mood</span><span data-block>Composition</span>
+                </div>
+                <svg class="assembly__arrow" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+                <div class="assembly__model"><strong>Pretrained diffusion model</strong><span>Stable Diffusion v1.5 · Colab GPU</span><small>77-token text limit · seed · guidance · steps</small></div>
+                <svg class="assembly__arrow" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+                <div class="assembly__outcome">
+                    <div class="assembly__candidates"><i></i><i></i><i></i></div>
+                    <ul><li>Colour similarity (ΔE)</li><li>Sharpness · resolution</li><li>Event rules</li><li><strong>Human approval</strong></li></ul>
+                </div>
+            </div>
+            <p class="fine-print">No progress bars are simulated in the app: job status (queued → running → completed / failed) is read from the database. Without a GPU, the studio runs in a clearly labelled demo mode.</p>
+        </div>
+    </section>
+
+    <!-- 5. The ten-stage storyline (pinned horizontal scroll on desktop) -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey__head section__inner">
+            <p class="eyebrow eyebrow--dark">The Storyline</p>
+            <h2 id="journey-title" class="section-title">Ten fixed stages. One visual family.</h2>
+            <p>Scroll to send the package through the journey. Delays and exceptions are part of the story, told calmly.</p>
+        </div>
+        <div class="journey__viewport" id="journey-viewport">
+            <div class="journey__strip" id="journey-strip">
+                <ol class="journey__track" id="journey-track"></ol>
+                <svg class="journey__path" id="journey-path-svg" aria-hidden="true"><path id="journey-path"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Visual consistency demo -->
+    <section class="section section--white" id="consistency" aria-labelledby="consistency-title">
+        <div class="section__inner">
+            <div class="row row--between consistency__head">
+                <div>
+                    <p class="eyebrow eyebrow--dark">Visual consistency</p>
+                    <h2 id="consistency-title" class="section-title">Same ten scenes, a different brand each time</h2>
+                </div>
+                <div class="tabs consistency__tabs" role="tablist" aria-label="Palette">
+                    <button class="tab" role="tab" aria-selected="true" data-palette="theme">TrackVision</button>
+                    <button class="tab" role="tab" aria-selected="false" data-palette="evergreen" tabindex="-1">Evergreen</button>
+                    <button class="tab" role="tab" aria-selected="false" data-palette="harbor" tabindex="-1">Harbor Line</button>
+                    <button class="tab" role="tab" aria-selected="false" data-palette="saffron" tabindex="-1">Saffron Swift</button>
+                </div>
+            </div>
+            <div class="consistency__grid" id="consistency-grid"></div>
+            <p class="fine-print">This demonstrates the goal of the research question with hand-built SVGs. Whether brand-aware prompts make
+                <em>diffusion</em> outputs this consistent is measured in the Visual Intelligence Lab — results are pending.</p>
+        </div>
+    </section>
+
+    <!-- 7. The promise: what the AI never decides -->
+    <section class="section" aria-labelledby="promise-title">
+        <div class="section__inner promise">
+            <h2 id="promise-title" class="section-title">What the AI never decides</h2>
+            <div class="promise__cols">
+                <div class="promise__col">
+                    <h3>From verified shipment records</h3>
+                    <ul><li>Tracking ID</li><li>Status &amp; history</li><li>Current location</li><li>Timestamps &amp; ETA</li><li>Delivery confirmation</li></ul>
+                </div>
+                <div class="promise__divider" aria-hidden="true"></div>
+                <div class="promise__col promise__col--ai">
+                    <h3>From the diffusion model</h3>
+                    <ul><li>Decorative illustrations only</li><li>Shown only after human approval</li><li>Fallback art when none is approved</li><li>Never proof of delivery</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Module index (editorial list, not cards) -->
+    <section class="section section--white" id="modules" aria-labelledby="modules-title">
+        <div class="section__inner">
+            <p class="eyebrow eyebrow--dark">Twelve modules</p>
+            <h2 id="modules-title" class="section-title">One product, twelve rooms</h2>
+            <ol class="module-index">
+                <li><span>01</span><strong>Landing</strong><em>The Package Universe you are scrolling now</em></li>
+                <li><span>02</span><strong>Authentication</strong><em>JWT in HttpOnly cookies, roles, company isolation</em></li>
+                <li><span>03</span><strong>Dashboard</strong><em>A miniature logistics world built from real records</em></li>
+                <li><span>04</span><strong>Brand Studio</strong><em>Brand DNA Galaxy: logo scan, extracted vs. manual colours</em></li>
+                <li class="is-ai"><span>05</span><strong>Event Translator</strong><em>Prompt Architect: rearrange the blocks of a prompt</em></li>
+                <li class="is-ai"><span>06</span><strong>Generation Studio</strong><em>Generation Playground with real job states</em></li>
+                <li><span>07</span><strong>Journey Builder</strong><em>The Storyline of one real shipment</em></li>
+                <li><span>08</span><strong>Visual Intelligence Lab</strong><em>Explainable OpenCV metrics and human ratings</em></li>
+                <li><span>09</span><strong>Asset Library</strong><em>The Visual Universe gallery with version history</em></li>
+                <li><span>10</span><strong>Approval Center</strong><em>Review Theatre: side-by-side, approve or reject</em></li>
+                <li><span>11</span><strong>Tracking Composer</strong><em>Design the customer page, preview desktop and mobile</em></li>
+                <li><span>12</span><strong>Settings</strong><em>Control Room: roles, model service, simulated webhook</em></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 9. Interactive product demo -->
+    <section class="section demo" aria-labelledby="demo-title">
+        <div class="section__inner demo__inner">
+            <div>
+                <p class="eyebrow eyebrow--dark">Try it</p>
+                <h2 id="demo-title" class="section-title">Open a real customer tracking page</h2>
+                <p>These fictional sample shipments exist after running <code>flask --app run seed</code>. Each opens the public page —
+                    the same one a customer would see.</p>
+            </div>
+            <div class="demo__ids">
+                <a class="demo-id" href="/track/TVSAMPLE0001"><span class="mono">TVSAMPLE0001</span><small>In transit</small></a>
+                <a class="demo-id" href="/track/TVSAMPLE0003"><span class="mono">TVSAMPLE0003</span><small>Customs clearance</small></a>
+                <a class="demo-id demo-id--warn" href="/track/TVSAMPLE0004"><span class="mono">TVSAMPLE0004</span><small>Delivery delayed</small></a>
+                <a class="demo-id" href="/track/TVSAMPLE0002"><span class="mono">TVSAMPLE0002</span><small>Delivered</small></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Call to action -->
+    <section class="cta" aria-labelledby="cta-title">
+        <div class="section__inner">
+            <div class="cta__package" id="cta-package" aria-hidden="true"></div>
+            <h2 id="cta-title">Give your shipments a visual identity</h2>
+            <p>Create a workspace, upload a logo and watch the Brand DNA appear.</p>
+            <div class="row" style="justify-content:center">
+                <a class="btn btn--lg btn--primary" href="/register.html">Create workspace</a>
+                <a class="btn btn--lg btn--secondary" href="/login.html">Log in</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="landing-footer">
+    <div class="section__inner landing-footer__inner">
+        <div><strong>TrackVision AI</strong><p>Academic project. Sample companies and brands are fictional. No real carrier integration is connected.</p></div>
+        <nav aria-label="Footer"><a href="#how">Workflow</a><a href="#journey">Ten stages</a><a href="/track">Track a parcel</a><a href="/login.html">Log in</a><a href="#top">Back to top ↑</a></nav>
+    </div>
+</footer>
+
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="/js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tracking Page Composer — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/tracking.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body data-tracking-mode="composer">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Customer Tracking Page Composer</h2>
+                    <p>Preview exactly what customers see. The preview calls the same public API (minimal data, approved artwork only, fallback when none exists).</p>
+                </div>
+            </div>
+            <div class="card composer-controls">
+                <div class="field"><label for="composer-shipment">Shipment</label><select class="select" id="composer-shipment"></select></div>
+                <div class="field"><span class="label" id="device-label">Preview size</span>
+                    <div class="row" role="group" aria-labelledby="device-label">
+                        <button class="chip" data-device="desktop" aria-pressed="true">Desktop</button>
+                        <button class="chip" data-device="mobile" aria-pressed="false">Mobile</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <a class="btn btn--secondary" id="open-public" target="_blank" rel="noopener">Open public page</a>
+                    <button class="btn btn--ghost" id="copy-link">Copy link</button>
+                </div>
+            </div>
+            <div class="composer-stage mt-5">
+                <div class="device-frame" id="device-frame">
+                    <div id="tracking-root" class="tracking-preview" aria-live="polite"></div>
+                </div>
+                <div class="composer-side">
+                <form class="card design-form" id="design-form" novalidate>
+                    <h3>Page design</h3>
+                    <p class="text-sm text-muted" id="design-brand">Choose a shipment.</p>
+                    <div class="field"><label for="d-headline">Headline</label>
+                        <input class="input" id="d-headline" name="headline" maxlength="80" required>
+                        <span class="hint" id="design-counter">0 / 80</span><span class="field-error"></span></div>
+                    <div class="field"><label for="d-support">Support message (optional)</label>
+                        <textarea class="textarea" id="d-support" name="support_message" maxlength="200" rows="2" placeholder="e.g. Questions? Reply to your order email."></textarea>
+                        <span class="hint">No dates, times or delivery promises — facts only come from shipment events.</span><span class="field-error"></span></div>
+                    <fieldset class="field"><legend class="label">Layout</legend>
+                        <div class="layout-choice">
+                            <label><input type="radio" name="layout" value="illustration_left"><span class="layout-thumb layout-thumb--left" aria-hidden="true"><i></i><b></b></span>Art beside status</label>
+                            <label><input type="radio" name="layout" value="illustration_top"><span class="layout-thumb layout-thumb--top" aria-hidden="true"><i></i><b></b></span>Art above status</label>
+                        </div>
+                    </fieldset>
+                    <label class="toggle-row"><span>Show progress timeline</span><span class="toggle"><input type="checkbox" name="show_timeline"><span class="toggle__track"></span></span></label>
+                    <label class="toggle-row"><span>Show shipment history</span><span class="toggle"><input type="checkbox" name="show_history"><span class="toggle__track"></span></span></label>
+                    <label class="toggle-row"><span>Use brand colours</span><span class="toggle"><input type="checkbox" name="use_brand_colours"><span class="toggle__track"></span></span></label>
+                    <p class="text-xs text-muted" id="design-note">Changes preview instantly; customers see them after you save.</p>
+                    <div class="row">
+                        <button class="btn btn--primary" id="design-save" type="submit">Save design</button>
+                        <button class="btn btn--ghost" id="design-reset" type="button">Reset to default</button>
+                    </div>
+                </form>
+                <aside class="card composer-notes">
+                    <h3>What the public API returns</h3>
+                    <ul class="checklist-plain">
+                        <li>Tracking ID, verified status, city-level location, ETA, event timeline</li>
+                        <li>Brand name, colours and logo</li>
+                        <li>An approved illustration for the <em>current</em> status — or a fallback</li>
+                    </ul>
+                    <h3 class="mt-5">Never returned</h3>
+                    <ul class="checklist-plain">
+                        <li>Recipient name or email</li>
+                        <li>Company records, prompts, scores, reviewer data</li>
+                        <li>Unapproved or rejected images</li>
+                    </ul>
+                    <div id="composer-art-status" class="mt-5"></div>
+                </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/tracking.js"></script>
+</body>
+</html>

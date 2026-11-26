@@ -1,0 +1,75 @@
+/* TrackVision AI design tokens — "Sage × Muted Lavender × Cream"
+   Balance: ~70% cream/neutral, ~20% sage, ~10% lavender (AI-related highlights only). */
+:root {
+    /* ---- official palette (exact values) ---- */
+    --bg: #FAF7EF;               /* Vanilla Cream – main page background */
+    --bg-secondary: #E8EFE8;     /* Pale Sage – subtle backgrounds and panels */
+    --surface: #FFFFFF;          /* cards and content panels */
+    --sage: #B3C4B4;             /* Soft Sage – secondary surfaces, hovers, current stage */
+    --sage-dark: #657E6C;        /* Deep Sage – primary buttons, active navigation, completed stages */
+    --lavender: #E5DDF0;         /* Muted Lavender – AI-related sections and highlights */
+    --text: #343A40;             /* Charcoal – main text and headings */
+    --text-secondary: #73777D;
+    --border: #E5E0E8;
+    --success: #7EAA8B;
+    --warning: #D8B47C;
+    --error: #C98787;
+
+    /* ---- accessible text shades (same hues, darkened so small text passes WCAG AA 4.5:1) ----
+       The pastel status colours are only 2-3:1 against white, so they are used for dots,
+       fills and borders, while these shades are used when the colour must be read as text. */
+    --sage-text: #566B5C;        /* 5.75:1 on white */
+    --success-text: #476B51;     /* 6.0:1 */
+    --warning-text: #835F27;     /* 5.8:1 */
+    --error-text: #A24949;       /* 5.9:1 – also the danger-button background (white text 5.9:1) */
+
+    /* ---- tints derived from the palette (no new hues) ---- */
+    --sage-tint: color-mix(in srgb, var(--sage) 35%, var(--surface));
+    --lavender-tint: color-mix(in srgb, var(--lavender) 55%, var(--surface));
+    --success-tint: color-mix(in srgb, var(--success) 18%, var(--surface));
+    --warning-tint: color-mix(in srgb, var(--warning) 22%, var(--surface));
+    --error-tint: color-mix(in srgb, var(--error) 18%, var(--surface));
+    --input-border: color-mix(in srgb, var(--sage) 70%, var(--border));
+    --overlay: rgba(52, 58, 64, 0.38);          /* charcoal at 38% for modal/backdrop */
+    --sage-hover: color-mix(in srgb, var(--sage-dark) 88%, var(--text)); /* primary hover/pressed */
+
+    /* ---- typography ---- */
+    --font-heading: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.25rem;
+    --text-hero: clamp(2.25rem, 5vw, 3.75rem);
+
+    /* ---- spacing, radius, elevation ---- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* soft, low shadows (charcoal based) */
+    --shadow-sm: 0 1px 2px rgba(52, 58, 64, 0.05);
+    --shadow-md: 0 4px 14px rgba(52, 58, 64, 0.07);
+    --shadow-lg: 0 12px 30px rgba(52, 58, 64, 0.10);
+
+    --sidebar-width: 248px;
+    --topbar-height: 64px;
+    --transition-fast: 150ms ease;
+    --transition: 250ms ease;
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--sage-dark) 45%, transparent);
+}

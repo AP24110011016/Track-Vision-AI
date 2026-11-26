@@ -1,0 +1,12 @@
+{
+  "experiment_key": "EXP2-colour-descriptions",
+  "description": "Experiment 2: colours described in words (default prompt builder) vs raw hex codes. Hypothesis: the CLIP text encoder understands colour words better than hex codes.",
+  "brand": "Evergreen Express (Sample)",
+  "events": ["in_transit", "out_for_delivery", "delivered"],
+  "seeds": [2001, 2002, 2003],
+  "settings": {"guidance_scale": 7.5, "inference_steps": 30, "width": 512, "height": 512},
+  "variants": [
+    {"name": "colour_words", "prompt_variant": "brand_aware", "colour_format": "words"},
+    {"name": "colour_hex", "prompt_variant": "brand_aware", "colour_format": "hex"}
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Generic parcel illustration">
+  <rect width="400" height="400" fill="#FAF7EF"/>
+  <circle cx="310" cy="95" r="42" fill="#E5DDF0"/>
+  <path d="M0 290 C90 255 170 280 240 262 C310 244 360 258 400 250 L400 400 L0 400 Z" fill="#E8EFE8"/>
+  <path d="M60 330 C140 300 220 330 340 290" fill="none" stroke="#657E6C" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <g transform="translate(200 215)">
+    <path d="M0 -78 L82 -38 L0 2 L-82 -38 Z" fill="#B3C4B4"/>
+    <path d="M-82 -38 L0 2 L0 92 L-82 52 Z" fill="#E8EFE8" stroke="#B3C4B4" stroke-width="2"/>
+    <path d="M82 -38 L0 2 L0 92 L82 52 Z" fill="#657E6C"/>
+    <path d="M-41 -58 L41 -18 L41 12" fill="none" stroke="#FAF7EF" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+/* Journey Builder */
+.journey-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.shipment-list-card { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); padding: var(--space-4); }
+.shipment-list { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-direction: column; gap: 4px; max-height: 62vh; overflow: auto; }
+.shipment-item { width: 100%; text-align: left; font: inherit; background: none; border: 1px solid transparent; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); cursor: pointer; color: var(--text); }
+.shipment-item:hover { background: var(--bg); }
+.shipment-item[aria-current="true"] { background: var(--bg-secondary); border-color: var(--sage-dark); }
+.shipment-item .mono { font-weight: 600; font-size: var(--text-sm); }
+.shipment-item small { display: block; color: var(--text-secondary); font-size: var(--text-xs); }
+
+.journey-head { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; justify-content: space-between; }
+.journey-head__id { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 600; color: var(--text); }
+.journey-head dl { display: flex; gap: var(--space-5); margin: 0; flex-wrap: wrap; }
+.journey-head dt { font-size: var(--text-xs); color: var(--text-secondary); }
+.journey-head dd { margin: 0; font-weight: 600; }
+
+.journey-svg-wrap { overflow-x: auto; max-width: 100%; }
+#journey-main, .journey-card { min-width: 0; }
+#journey-svg { min-width: 760px; width: 100%; height: auto; }
+.milestones { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+.milestone { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-2); background: var(--surface); font-size: var(--text-xs); display: flex; flex-direction: column; gap: 6px; }
+.milestone img, .milestone .milestone__fallback { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg); }
+.milestone__fallback { display: grid; place-items: center; color: var(--sage-dark); }
+.milestone__fallback svg { width: 36%; height: 36%; }
+.milestone strong { font-size: var(--text-xs); color: var(--text); }
+.milestone.is-done { border-color: color-mix(in srgb, var(--sage-dark) 40%, var(--surface)); }
+.milestone.is-current { border-color: var(--sage-dark); background: var(--bg-secondary); box-shadow: var(--shadow-md); }
+.milestone.is-upcoming { opacity: 0.6; }
+.milestone.is-problem { border-color: var(--warning); background: var(--warning-tint); }
+.milestone.is-problem.is-exception { border-color: var(--error); background: var(--error-tint); }
+
+.legend { display: inline-flex; align-items: center; gap: 4px; }
+.legend::before { content: ""; width: 10px; height: 10px; border-radius: 50%; }
+.legend--done::before { background: var(--sage-dark); }
+.legend--current::before { background: var(--sage); border: 2px solid var(--sage-dark); }
+.legend--upcoming::before { background: var(--surface); border: 2px solid var(--border); }
+.legend--problem::before { background: linear-gradient(90deg, var(--warning) 50%, var(--error) 50%); }
+
+.hub-scene { width: 100%; height: auto; }
+.hub-scene.is-active .belt-stripes { animation: belt 0.8s linear infinite; }
+.hub-scene .hub-light { opacity: 0.35; }
+.hub-scene.is-active .hub-light { opacity: 1; animation: pulse-soft 1.2s infinite; }
+.delivered-banner { display: flex; align-items: center; gap: var(--space-3); color: var(--success-text); font-weight: 600; }
+
+@media (max-width: 1000px) {
+    .journey-layout { grid-template-columns: minmax(0, 1fr); }
+    .shipment-list-card { position: static; }
+    .shipment-list { max-height: 220px; }
+    .milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* interactive milestone cards */
+.milestone { padding: 0; }
+.milestone__button { all: unset; box-sizing: border-box; width: 100%; padding: var(--space-2); display: flex; flex-direction: column; gap: 6px; cursor: pointer; border-radius: var(--radius-md); }
+.milestone__button:focus-visible { box-shadow: var(--focus-ring); }
+.milestone__button[aria-expanded="true"] { background: var(--bg-secondary); }
+.milestone__button img, .milestone__fallback { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg); overflow: hidden; display: block; }
+.milestone__fallback .stage-art { width: 100%; height: 100%; }
+.milestone-detail { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--sage-dark); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); list-style: none; }
+.milestone-detail ul { margin: var(--space-2) 0; padding-left: 1.1rem; }
+
+/* Sorting hub and the event form keep their own heights instead of stretching to the taller one. */
+.grid.grid-2:has(#hub-state) { align-items: start; }

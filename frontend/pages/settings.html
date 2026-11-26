@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/settings.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header"><div><h2>Settings &amp; Integrations</h2><p>Workspace, profile, users and roles, generation service and the clearly labelled simulated webhook.</p></div></div>
+            <div class="tabs" role="tablist" aria-label="Settings sections">
+                <button class="tab" role="tab" id="t-workspace" aria-controls="p-workspace" aria-selected="true">Workspace</button>
+                <button class="tab" role="tab" id="t-profile" aria-controls="p-profile" aria-selected="false" tabindex="-1">Profile</button>
+                <button class="tab" role="tab" id="t-brands" aria-controls="p-brands" aria-selected="false" tabindex="-1">Brand settings</button>
+                <button class="tab" role="tab" id="t-users" aria-controls="p-users" aria-selected="false" tabindex="-1">Users &amp; roles</button>
+                <button class="tab" role="tab" id="t-generation" aria-controls="p-generation" aria-selected="false" tabindex="-1">Generation service</button>
+                <button class="tab" role="tab" id="t-integrations" aria-controls="p-integrations" aria-selected="false" tabindex="-1">Integrations</button>
+            </div>
+
+            <section class="tab-panel" id="p-workspace" role="tabpanel" aria-labelledby="t-workspace">
+                <form class="card settings-form" id="workspace-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field"><label for="w-name">Company name</label><input class="input" id="w-name" name="company_name" maxlength="120"><span class="field-error"></span></div>
+                        <div class="field"><label for="w-email">Contact email</label><input class="input" type="email" id="w-email" name="contact_email"><span class="field-error"></span></div>
+                        <div class="range-field field"><label for="w-guidance">Default guidance scale</label><input type="range" id="w-guidance" name="default_guidance_scale" min="1" max="15" step="0.5"><output></output><span class="field-error"></span></div>
+                        <div class="range-field field"><label for="w-steps">Default inference steps</label><input type="range" id="w-steps" name="default_inference_steps" min="10" max="60" step="1"><output></output><span class="field-error"></span></div>
+                        <div class="range-field field"><label for="w-count">Default candidates per job</label><input type="range" id="w-count" name="default_num_candidates" min="1" max="4" step="1"><output></output><span class="field-error"></span></div>
+                        <label class="toggle"><input type="checkbox" id="w-auto" name="auto_evaluate"><span class="toggle__track"></span><span>Evaluate candidates automatically after generation</span></label>
+                    </div>
+                    <div class="row mt-5"><button class="btn btn--primary" type="submit" data-requires="manage_settings">Save workspace settings</button><span id="workspace-saved" aria-live="polite"></span></div>
+                    <p class="text-xs text-muted" id="workspace-note"></p>
+                </form>
+            </section>
+
+            <section class="tab-panel" id="p-profile" role="tabpanel" aria-labelledby="t-profile" hidden>
+                <form class="card settings-form" id="profile-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field"><label for="pr-name">Full name</label><input class="input" id="pr-name" name="full_name" maxlength="120"><span class="field-error"></span></div>
+                        <div class="field"><label for="pr-email">Email</label><input class="input" id="pr-email" disabled></div>
+                        <div class="field"><label for="pr-current">Current password</label><input class="input" type="password" id="pr-current" name="current_password" autocomplete="current-password"><span class="field-error"></span></div>
+                        <div class="field"><label for="pr-new">New password</label><input class="input" type="password" id="pr-new" name="new_password" autocomplete="new-password"><span class="hint">Leave empty to keep your password.</span><span class="field-error"></span></div>
+                    </div>
+                    <button class="btn btn--primary mt-5" type="submit">Save profile</button>
+                </form>
+            </section>
+
+            <section class="tab-panel" id="p-brands" role="tabpanel" aria-labelledby="t-brands" hidden>
+                <div class="card">
+                    <div class="card__header"><h3>Brand settings</h3><a class="btn btn--secondary btn--sm" href="/pages/brand-studio.html">Open Brand Studio</a></div>
+                    <form id="brand-settings-form" class="row" novalidate>
+                        <div class="field" style="min-width:280px"><label for="default-brand">Default brand for new shipments</label>
+                            <select class="select" id="default-brand" name="default_brand_id"></select>
+                            <span class="hint">Used when a shipment is created without choosing a brand.</span><span class="field-error"></span></div>
+                        <button class="btn btn--primary" type="submit" data-requires="manage_settings">Save</button>
+                    </form>
+                    <div class="brand-summary mt-5" id="brand-summary"></div>
+                </div>
+            </section>
+
+            <section class="tab-panel" id="p-users" role="tabpanel" aria-labelledby="t-users" hidden>
+                <div class="card">
+                    <div class="card__header"><h3>Workspace members</h3><button class="btn btn--primary btn--sm" id="add-user-btn" data-requires="manage_users">Add member</button></div>
+                    <div id="users-table"></div>
+                    <div class="role-help mt-5">
+                        <div><strong>Administrator</strong><p class="text-sm text-muted">Workspace, users, permissions, brands, settings. Can also review.</p></div>
+                        <div><strong>Editor</strong><p class="text-sm text-muted">Brands, shipment records and generation requests.</p></div>
+                        <div><strong>Reviewer</strong><p class="text-sm text-muted">Reviews, approves or rejects images with reasons; rates them.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-panel" id="p-generation" role="tabpanel" aria-labelledby="t-generation" hidden>
+                <div class="card control-room mb-5">
+                    <div class="card__header"><h3>Control room</h3><span class="text-xs text-muted">Result of the last check. Solid = connected · dashed lavender = demo / simulated · red = broken · grey = not connected.</span></div>
+                    <svg id="control-svg" viewBox="0 0 640 220" role="img" aria-labelledby="control-title control-desc">
+                        <title id="control-title">System connections</title><desc id="control-desc">Checking connections…</desc>
+                    </svg>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card__header"><h3>Connection status</h3><button class="btn btn--secondary btn--sm" id="check-status"><span data-icon="refresh"></span>Check now</button></div>
+                        <div id="gen-status"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header"><h3>Configuration</h3></div>
+                        <dl class="kv" id="gen-config"></dl>
+                        <p class="text-xs text-muted mt-4" id="gen-note"></p>
+                    </div>
+                </div>
+                <div class="mt-5" id="setup-accordion">
+                    <div class="accordion__item">
+                        <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-1">Development placeholder mode<span data-icon="chevronDown"></span></button>
+                        <div class="accordion__panel" id="acc-1" hidden><p>Set <code>GENERATION_MODE=placeholder</code> in <code>.env</code>. Images are drawn by Pillow with a visible “not AI-generated” label and are flagged <code>is_placeholder</code> in MySQL. Use it to test the workflow on the MacBook.</p></div>
+                    </div>
+                    <div class="accordion__item">
+                        <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-2">Real inference with Google Colab<span data-icon="chevronDown"></span></button>
+                        <div class="accordion__panel" id="acc-2" hidden><ol><li>Open <code>notebooks/diffusion_inference_colab.ipynb</code> in Colab with a GPU runtime.</li><li>Run the cells; the notebook prints a temporary public URL and an access token.</li><li>Set <code>GENERATION_MODE=remote</code>, <code>GENERATION_SERVICE_URL</code> and <code>GENERATION_SERVICE_TOKEN</code> in <code>.env</code>, then restart Flask.</li><li>The URL stops working when the Colab session ends; this is not a permanent server.</li></ol></div>
+                    </div>
+                    <div class="accordion__item">
+                        <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-3">Manual export / import (no tunnel)<span data-icon="chevronDown"></span></button>
+                        <div class="accordion__panel" id="acc-3" hidden><p>Tick “Manual Colab import” in the Generation Studio, download the job manifest, run the notebook's batch cell, then upload the PNG files with the reported model ID. See <code>docs/generation-setup.md</code>.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-panel" id="p-integrations" role="tabpanel" aria-labelledby="t-integrations" hidden>
+                <div class="alert alert--warning"><span data-icon="info"></span><span><strong>No real carrier integration is connected.</strong> The webhook below is a simulation that lets you test how an incoming status update flows through the system. Events it creates are labelled “simulated webhook”.</span></div>
+                <div class="grid grid-2 mt-5">
+                    <div class="card">
+                        <div class="card__header"><h3>Simulated webhook test</h3><span class="badge badge--neutral badge--plain">SIMULATED</span></div>
+                        <form id="webhook-form" class="stack" novalidate data-requires="manage_shipments">
+                            <div class="field"><label for="wh-tracking">Tracking ID</label><input class="input mono" id="wh-tracking" name="tracking_id" required placeholder="TVSAMPLE0006"><span class="field-error"></span></div>
+                            <div class="field"><label for="wh-event">Event</label><select class="select" id="wh-event" name="event_code" required></select><span class="field-error"></span></div>
+                            <div class="field"><label for="wh-location">Location</label><input class="input" id="wh-location" name="location"><span class="field-error"></span></div>
+                            <button class="btn btn--primary" type="submit">Send simulated update</button>
+                        </form>
+                        <div id="webhook-result" class="mt-4" aria-live="polite"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header"><h3>Integration status</h3></div>
+                        <div id="integrations-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/settings.js"></script>
+</body>
+</html>

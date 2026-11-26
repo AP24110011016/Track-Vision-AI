@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approval Center — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/asset-library.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Approval Center</h2>
+                    <p>Only reviewers and administrators can approve. Only approved artwork can appear on customer tracking pages. Every decision is stored with reviewer, time, reason and status change.</p>
+                </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Approval views">
+                <button class="tab" role="tab" id="tab-queue" aria-controls="panel-queue" aria-selected="true">Review queue <span class="badge badge--warning badge--plain" id="queue-count">0</span></button>
+                <button class="tab" role="tab" id="tab-approved" aria-controls="panel-approved" aria-selected="false" tabindex="-1">Approved (revoke)</button>
+                <button class="tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">Decision history</button>
+            </div>
+
+            <div id="role-alert"></div>
+
+            <section class="tab-panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue">
+                <div class="approval-layout">
+                    <aside class="card"><ul class="queue" id="queue"></ul></aside>
+                    <article class="card reviewer-panel" id="reviewer-panel"></article>
+                </div>
+            </section>
+            <section class="tab-panel" id="panel-approved" role="tabpanel" aria-labelledby="tab-approved" hidden>
+                <div class="approval-layout">
+                    <aside class="card"><ul class="queue" id="approved-queue"></ul></aside>
+                    <article class="card reviewer-panel" id="approved-panel"></article>
+                </div>
+            </section>
+            <section class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+                <div class="row" style="margin-bottom:1rem">
+                    <label class="label" for="history-filter">Decision</label>
+                    <select class="select" id="history-filter" style="width:auto"><option value="">All</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+                </div>
+                <div class="table-wrap"><table class="table"><thead><tr><th>Asset</th><th>Decision</th><th>Status change</th><th>Reviewer</th><th>Reason</th><th>Time</th></tr></thead><tbody id="history-body"></tbody></table></div>
+            </section>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/approval-center.js"></script>
+</body>
+</html>

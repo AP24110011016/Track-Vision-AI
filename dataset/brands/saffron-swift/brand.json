@@ -1,0 +1,49 @@
+{
+  "name": "Saffron Swift Couriers (Sample)",
+  "description": "Fictional same-day city courier with an energetic, warm personality.",
+  "tone": "energetic, warm, optimistic",
+  "illustration_style": "bold flat illustration, chunky shapes, playful proportions",
+  "composition_notes": "dynamic diagonal composition",
+  "colours": {
+    "primary": "#E39B2D",
+    "secondary": "#2E2A28",
+    "accent": "#F6E7C8"
+  },
+  "is_fictional": true,
+  "logo": {
+    "file": "logo.png",
+    "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+  },
+  "references": [
+    {
+      "file": "references/01_truck_road.png",
+      "scene": "truck_road",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/02_parcel_stack.png",
+      "scene": "parcel_stack",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/03_house_doorstep.png",
+      "scene": "house_doorstep",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/04_warehouse.png",
+      "scene": "warehouse",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    },
+    {
+      "file": "references/05_van_city.png",
+      "scene": "van_city",
+      "source": "scripts/create_dataset.py",
+      "licence": "CC0-1.0 (self-created by scripts/create_dataset.py for TrackVision AI)"
+    }
+  ]
+}

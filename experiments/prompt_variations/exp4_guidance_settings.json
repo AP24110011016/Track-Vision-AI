@@ -1,0 +1,13 @@
+{
+  "experiment_key": "EXP4-guidance",
+  "description": "Experiment 4: generation settings. Classifier-free guidance scale 5 / 7.5 / 10 with fixed steps and seeds.",
+  "brand": "Evergreen Express (Sample)",
+  "events": ["in_transit", "delivered"],
+  "seeds": [4001, 4002, 4003],
+  "settings": {"guidance_scale": 7.5, "inference_steps": 30, "width": 512, "height": 512},
+  "variants": [
+    {"name": "guidance_5", "settings": {"guidance_scale": 5.0}},
+    {"name": "guidance_7_5", "settings": {"guidance_scale": 7.5}},
+    {"name": "guidance_10", "settings": {"guidance_scale": 10.0}}
+  ]
+}

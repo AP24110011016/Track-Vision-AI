@@ -1,0 +1,12 @@
+{
+  "experiment_key": "EXP1-generic-vs-brand",
+  "description": "Experiment 1 + 6: generic shipment prompt vs brand-aware prompt, same seeds and settings, all ten events. Compare brand colour score and within-variant colour consistency across the ten stages.",
+  "brand": "Evergreen Express (Sample)",
+  "events": "all",
+  "seeds": [1001, 1002, 1003],
+  "settings": {"guidance_scale": 7.5, "inference_steps": 30, "width": 512, "height": 512},
+  "variants": [
+    {"name": "generic", "prompt_variant": "generic"},
+    {"name": "brand_aware", "prompt_variant": "brand_aware"}
+  ]
+}

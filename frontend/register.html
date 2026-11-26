@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create workspace — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/auth.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body class="auth-body" data-auth-page="register">
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="auth-layout">
+    <section class="auth-aside" aria-hidden="true">
+        <a href="/" class="auth-aside__brand"><img src="/assets/icons/favicon.svg" alt="" width="36" height="36"> TrackVision AI</a>
+        <h2>Create a company workspace</h2>
+        <p>You become the workspace administrator. You can add editors and reviewers later in Settings.</p>
+    </section>
+    <section class="auth-panel" aria-labelledby="register-title">
+        <h1 id="register-title">Create your workspace</h1>
+        <p class="text-muted">Takes about a minute. You become the workspace administrator.</p>
+        <form id="register-form" novalidate class="stack">
+            <div class="field field--float">
+                <input class="input" id="reg-name" name="full_name" placeholder=" " autocomplete="name" required minlength="2" maxlength="120" data-message="Enter your name (at least 2 characters).">
+                <label for="reg-name">Your name</label>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--float">
+                <input class="input" id="reg-company" name="company_name" placeholder=" " autocomplete="organization" required minlength="2" maxlength="120" data-message="Enter a company name.">
+                <label for="reg-company">Company name</label>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--float">
+                <input class="input" type="email" id="reg-email" name="email" placeholder=" " autocomplete="email" required data-message="Enter a valid email address.">
+                <label for="reg-email">Work email</label>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--float">
+                <input class="input" type="password" id="reg-password" name="password" placeholder=" " autocomplete="new-password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,128}" data-message="At least 8 characters with a letter and a number." aria-describedby="password-hint">
+                <label for="reg-password">Password</label>
+                <button type="button" class="password-toggle" aria-controls="reg-password" aria-label="Show password" aria-pressed="false"></button>
+                <span class="hint" id="password-hint">At least 8 characters, including a letter and a number.</span>
+                <div class="strength" id="strength" aria-live="polite">
+                    <div class="strength__bar"><span></span><span></span><span></span><span></span></div>
+                    <ul class="strength__rules">
+                        <li data-rule="length">8+ characters</li><li data-rule="letter">a letter</li><li data-rule="number">a number</li><li data-rule="long">12+ characters (stronger)</li><li data-rule="mixed">upper + lower case or a symbol (stronger)</li>
+                    </ul>
+                </div>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--float">
+                <input class="input" type="password" id="reg-confirm" name="confirm_password" placeholder=" " autocomplete="new-password" required data-message="Repeat your password.">
+                <label for="reg-confirm">Confirm password</label>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Create workspace</button>
+        </form>
+        <p class="text-sm">Already registered? <a href="/login.html">Log in</a></p>
+        <p class="text-sm"><a class="journey-link" href="/">← Explore the product journey</a></p>
+        <div class="auth-success hidden" role="status"><div class="auth-success__icon"></div><p>Workspace created. Opening your dashboard…</p></div>
+    </section>
+</main>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/auth-page.js"></script>
+</body>
+</html>

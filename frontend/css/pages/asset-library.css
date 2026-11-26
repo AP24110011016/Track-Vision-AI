@@ -1,0 +1,70 @@
+/* Asset Library and Approval Center */
+/* auto-fit: columns wrap by the space actually available (the sidebar takes 248px of the window) */
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); align-items: end; padding: var(--space-4); }
+.filter-bar .field:first-child { grid-column: span 2; }
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+.asset-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; text-align: left; padding: 0; font: inherit; color: var(--text); transition: box-shadow var(--transition), transform var(--transition); }
+.asset-tile:hover, .asset-tile:focus-visible { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.asset-tile__media { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--bg-secondary); }
+.asset-tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.asset-tile:hover .asset-tile__media img { transform: scale(1.06); }
+.asset-tile__flags { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.asset-tile__body { padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; font-size: var(--text-sm); }
+.asset-tile__body small { color: var(--text-secondary); font-size: var(--text-xs); }
+.asset-tile__score { font-family: var(--font-mono); font-size: var(--text-xs); }
+
+.drawer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
+.drawer-grid img { width: 100%; border-radius: var(--radius-md); }
+.prompt-box { background: var(--lavender-tint); border: 1px solid var(--lavender); border-radius: var(--radius-md); padding: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+
+/* Approval Center */
+.approval-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.queue { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); max-height: 70vh; overflow: auto; }
+.queue-item { width: 100%; display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: var(--radius-md); border: 1px solid transparent; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--text); }
+.queue-item:hover { background: var(--bg); }
+.queue-item[aria-current="true"] { border-color: var(--sage-dark); background: var(--bg-secondary); }
+.queue-item img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius-sm); }
+.queue-item small { display: block; color: var(--text-secondary); font-size: var(--text-xs); }
+.reviewer-panel { position: relative; overflow: hidden; }
+.review-image-wrap { position: relative; }
+.review-image-wrap img { width: 100%; max-width: 520px; border-radius: var(--radius-md); }
+.decision-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+
+.approval-stamp {
+    position: absolute; top: 34%; left: 50%; translate: -50% 0;
+    font-family: var(--font-heading); font-weight: 800; font-size: 2.2rem; letter-spacing: 0.08em;
+    padding: 8px 22px; border: 5px solid currentColor; border-radius: 10px; text-transform: uppercase;
+    animation: stamp-in 0.45s cubic-bezier(.2, .8, .3, 1.2) forwards; pointer-events: none; background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.approval-stamp--approved { color: var(--success-text); }
+.approval-stamp--rejected { color: var(--error-text); }
+
+@media (max-width: 900px) {
+    .approval-layout, .drawer-grid { grid-template-columns: 1fr; }
+    .queue { max-height: 260px; }
+}
+
+/* hover / focus metadata reveal */
+.asset-tile__meta { position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; padding: var(--space-2) var(--space-3);
+    background: color-mix(in srgb, var(--text) 78%, transparent); color: var(--bg); font-size: 11px; font-family: var(--font-mono);
+    transform: translateY(100%); transition: transform var(--transition); }
+.asset-tile:hover .asset-tile__meta, .asset-tile:focus-visible .asset-tile__meta { transform: translateY(0); }
+.view-switch { display: flex; gap: 4px; }
+
+/* "By stage" view: ten rows in journey order */
+.asset-grid.is-stages { display: flex; flex-direction: column; gap: var(--space-5); }
+.stage-row header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
+.stage-row header small { color: var(--text-secondary); font-size: var(--text-xs); }
+.stage-row__strip { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: var(--space-3); overflow-x: auto; padding-bottom: var(--space-2); scroll-snap-type: x proximity; }
+.stage-row__strip .asset-tile { scroll-snap-align: start; }
+.stage-row__empty { margin: 0; padding: var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-secondary); font-size: var(--text-sm); grid-column: 1 / -1; width: max-content; }
+
+/* version timeline */
+.version-track { list-style: none; display: flex; align-items: center; gap: 0; padding: 0; margin: var(--space-2) 0 var(--space-3); overflow-x: auto; }
+.version-dot { display: flex; align-items: center; }
+.version-dot + .version-dot::before { content: ""; width: 28px; height: 2px; background: var(--border); }
+.version-dot span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--sage-dark); background: var(--surface); font-size: 11px; font-weight: 700; }
+.version-dot--approved span { background: var(--sage); }
+.version-dot--rejected span { border-color: var(--error); }
+.version-dot--evaluated span, .version-dot--rated span, .version-dot--saved span { background: var(--lavender); }
+@media (prefers-reduced-motion: reduce) { .asset-tile__meta { transition: none; } }

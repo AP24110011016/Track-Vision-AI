@@ -1,0 +1,11 @@
+# TrackVision AI - GPU inference dependencies.
+# Install these in Google Colab (GPU runtime), NOT on the MacBook.
+# Colab already provides torch with CUDA; pinning a different torch build
+# can break CUDA, so torch is listed with a minimum version only.
+torch>=2.3
+diffusers==0.35.1
+transformers==4.56.1
+accelerate==1.10.1
+safetensors==0.6.2
+huggingface_hub==0.35.0
+Flask==3.1.3

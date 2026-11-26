@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shipment Event Translator — TrackVision AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/pages/event-translator.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-main">
+        <header id="topbar" class="topbar"></header>
+        <main id="main" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Shipment Event Translator</h2>
+                    <p>Turn one of the ten shipment events into a controlled prompt. You may add visual art direction only — tracking numbers, dates, ETAs, addresses and text-in-image requests are blocked.</p>
+                </div>
+            </div>
+
+            <div class="translator-layout">
+                <section class="stack">
+                    <article class="card">
+                        <div class="field"><label for="brand-select">Brand<span class="required-mark" aria-hidden="true">*</span></label><select class="select" id="brand-select"></select></div>
+                    </article>
+                    <article class="card">
+                        <div class="card__header"><h3>Choose an event</h3><span class="badge badge--neutral" id="event-count">10 events</span></div>
+                        <div class="event-grid" id="event-grid" role="radiogroup" aria-label="Shipment event"></div>
+                    </article>
+                    <article class="card">
+                        <div class="field">
+                            <label for="art-direction">Art direction (optional, visual only)</label>
+                            <textarea class="textarea" id="art-direction" maxlength="300" placeholder="e.g. soft morning light, a small dog watching from the window"></textarea>
+                            <div class="row row--between"><span class="field-error" id="art-error" aria-live="polite"></span><span class="text-xs text-muted" id="art-count">0 / 300</span></div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="stack">
+                    <article class="card">
+                        <div class="card__header"><h3>Required information</h3></div>
+                        <ul class="checklist" id="checklist" aria-live="polite"></ul>
+                    </article>
+                    <article class="card">
+                        <div class="card__header"><h3>Event description</h3></div>
+                        <div id="event-detail" class="text-sm text-muted">Select an event to see what will be drawn.</div>
+                    </article>
+                    <button class="btn btn--primary btn--lg" id="build-btn" disabled>Open the Prompt Architect</button>
+                </section>
+            </div>
+
+            <section class="architect hidden" id="architect" aria-labelledby="architect-title">
+                <div class="architect__head">
+                    <div>
+                        <p class="eyebrow-inline">Prompt Architect</p>
+                        <h2 id="architect-title">Arrange the blocks of your prompt</h2>
+                        <p class="text-sm text-muted">Drag blocks (or use the arrow buttons) to reorder. Earlier blocks get more attention from the text encoder, and anything past ~77 tokens is ignored.</p>
+                    </div>
+                    <span class="badge badge--info" id="prompt-version"></span>
+                </div>
+                <div class="architect__board" id="architect-board">
+                    <ol class="block-list" id="block-list" aria-label="Prompt blocks in order"></ol>
+                    <svg class="architect__wires" id="architect-wires" aria-hidden="true"></svg>
+                    <div class="architect__output card--ai" id="architect-output">
+                        <div class="token-meter" id="token-meter" aria-live="polite">
+                            <div class="token-meter__bar"><span id="token-fill"></span><i class="token-meter__limit" title="77-token limit"></i></div>
+                            <p class="text-xs" id="token-text"></p>
+                        </div>
+                        <label class="label" for="prompt-text">Final prompt</label>
+                        <textarea class="textarea mono" id="prompt-text" rows="6" aria-describedby="prompt-edit-hint"></textarea>
+                        <p class="text-xs text-muted" id="prompt-edit-hint">Small visual wording edits are allowed; they are re-checked for shipment facts.</p>
+                        <div id="prompt-warnings"></div>
+                        <div class="constraints">
+                            <p class="label">Visual constraints <span class="text-xs text-muted">(negative prompt, fixed)</span></p>
+                            <div class="constraints__chips" id="constraint-chips"></div>
+                        </div>
+                        <div class="row mt-4">
+                            <button class="btn btn--secondary" id="copy-prompt">Copy</button>
+                            <button class="btn btn--primary" id="send-btn" data-requires="create_generation">Send to Generation Studio</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script type="module" src="/js/pages/event-translator.js"></script>
+</body>
+</html>
